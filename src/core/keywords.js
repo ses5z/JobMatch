@@ -8,7 +8,7 @@ const NON_DICT_FACTOR = 0.6;
 const PREFERRED_RE =
   /(nice[- ]to[- ]have|preferred|bonus|a plus|good to have|desirable|desired|extra credit|bonus points|is a plus|are a plus)/i;
 const REQUIRED_RE =
-  /(requirements?|required|must[- ]have|minimum qualifications?|basic qualifications?|what you['’]?ll need|what you need|what we['’]?re looking for|who you are|you have|qualifications|skills (&|and) experience|you bring)/i;
+  /(requirements?|required|must[- ]have|minimum qualifications?|basic qualifications?|what you['’]?ll need|what you need|what we['’]?re looking for|who you are|qualifications|skills (&|and) experience)/i;
 const GENERAL_RE =
   /(responsibilit|what you['’]?ll do|about|overview|the role|the job|duties|benefits|we offer|perks|who we are|what you will do|your impact)/i;
 
@@ -87,7 +87,7 @@ export function classifyLines(jobText) {
       line.length <= 70 &&
       !/[.;]$/.test(line) &&
       !/[;]/.test(line) &&
-      !/^[-•*–]/.test(line);
+      !/^[-•*–●▪■◦·>]/.test(line);
     if (isHeading) {
       if (PREFERRED_RE.test(line)) current = 'preferred';
       else if (REQUIRED_RE.test(line)) current = 'required';
