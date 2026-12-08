@@ -57,7 +57,7 @@ await shot('desktop-light', { input: true });
 await shot('desktop-dark', { theme: 'dark', input: true });
 await shot('results-light', {});
 await shot('results-dark', { theme: 'dark' });
-await shot('mobile', { size: { width: 390, height: 844 }, mobile: true, full: false });
+await shot('mobile', { size: { width: 390, height: 844 }, mobile: true, input: true });
 await shot('mobile-results', { size: { width: 390, height: 844 }, mobile: true });
 await shot('ats-check', { tab: 'ATS Check', full: true });
 await shot('keywords', { tab: 'Keywords' });

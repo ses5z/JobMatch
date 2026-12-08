@@ -259,6 +259,7 @@ function runAnalysis({ save = true } = {}) {
   state.active = 0;
   state.tab = 'overview';
   if (save) saveHistory();
+  $('.hero').hidden = true;
   $('#input-view').hidden = true;
   $('#results-view').hidden = false;
   renderResults();
@@ -352,6 +353,7 @@ function bindTabs() {
   });
   $('#back-btn').addEventListener('click', () => {
     $('#results-view').hidden = true;
+    $('.hero').hidden = false;
     $('#input-view').hidden = false;
     window.scrollTo({ top: 0 });
     $('#cv-text').focus();
