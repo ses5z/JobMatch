@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JobMatch – ATS-style CV analyzer that runs in your browser</title>
+    <meta
+      name="description"
+      content="Paste your CV and a job posting to get an ATS-style match score, missing keywords, ATS checks and fixes for weak bullet points. 100% in-browser, nothing is uploaded."
+    />
+    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://ses5z.github.io/JobMatch/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JobMatch" />
+    <meta property="og:title" content="JobMatch – see your CV the way an ATS sees it" />
+    <meta
+      property="og:description"
+      content="Match score, missing keywords, ATS checks and bullet-point fixes. 100% private: your CV never leaves your browser."
+    />
+    <meta property="og:url" content="https://ses5z.github.io/JobMatch/" />
+    <meta property="og:image" content="https://ses5z.github.io/JobMatch/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JobMatch – see your CV the way an ATS sees it" />
+    <meta
+      name="twitter:description"
+      content="ATS-style CV analyzer. Paste your CV and a job posting. 100% in-browser."
+    />
+    <meta name="twitter:image" content="https://ses5z.github.io/JobMatch/og-image.png" />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var th = localStorage.getItem('jm-theme');
+        if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th;
+      } catch (e) {
+        /* storage unavailable */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="app.skip">Skip to main content</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
+          <rect width="32" height="32" rx="8" fill="currentColor" />
+          <path
+            d="M8 17l5 5 11-12"
+            fill="none"
+            stroke="var(--bg)"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="brand-name">JobMatch</span>
+      </div>
+      <nav class="topbar-actions" aria-label="Main">
+        <button type="button" class="btn btn-ghost" id="history-btn">
+          <span aria-hidden="true">⟲</span> <span data-i18n="nav.history">History</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          id="lang-btn"
+          data-i18n-aria-label="nav.language"
+          aria-label="Switch language"
+        >
+          <span aria-hidden="true">🌐</span> <span id="lang-label">TR</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          id="theme-btn"
+          aria-label="Toggle light/dark theme"
+        >
+          <span aria-hidden="true" id="theme-icon">☾</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" data-i18n="app.tagline">See your CV the way an ATS sees it.</h1>
+        <p class="hero-sub" data-i18n="app.intro">
+          Paste your CV and a job posting. Get a match score, missing keywords, ATS checks and fixes
+          for weak bullet points. All in your browser.
+        </p>
+        <p class="badges">
+          <span class="badge badge-private"
+            ><span aria-hidden="true">🔒</span>
+            <span data-i18n="app.privacy"
+              >100% private — your CV never leaves your browser.</span
+            ></span
+          >
+          <span class="badge" data-i18n="app.englishOnly"
+            >Analysis works for English CVs and job postings. The interface is available in English
+            and Turkish.</span
+          >
+        </p>
+      </section>
+
+      <section id="input-view" aria-label="Inputs">
+        <form id="input-form" novalidate>
+          <div class="panels">
+            <div class="panel card" id="cv-panel">
+              <div class="panel-head">
+                <h2 id="cv-title" data-i18n="input.cvTitle">Your CV</h2>
+                <div class="panel-tools">
+                  <input
+                    type="file"
+                    id="cv-file"
+                    accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+                    hidden
+                  />
+                  <button type="button" class="btn btn-small" id="cv-upload">
+                    <span aria-hidden="true">⇪</span>
+                    <span data-i18n="input.upload">Upload PDF, DOCX or TXT</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-small btn-ghost"
+                    id="cv-clear"
+                    data-i18n="input.clear"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <div class="dropzone" id="cv-drop">
+                <label for="cv-text" class="sr-only" data-i18n="input.cvTitle">Your CV</label>
+                <textarea
+                  id="cv-text"
+                  rows="16"
+                  spellcheck="false"
+                  placeholder="Paste your CV text here, or drop a PDF / DOCX / TXT file onto this box…"
+                  data-i18n-placeholder="input.cvPlaceholder"
+                ></textarea>
+                <div class="drop-overlay" aria-hidden="true">
+                  <span data-i18n="input.dropHint">Drop your file here</span>
+                </div>
+              </div>
+              <p class="counter" id="cv-counter" aria-live="polite"></p>
+              <p class="status" id="cv-status" role="status"></p>
+            </div>
+
+            <div class="panel card" id="job-panel">
+              <div class="panel-head">
+                <h2 id="job-title" data-i18n="input.jobTitle">Job Posting</h2>
+                <div class="panel-tools">
+                  <label for="sample-select" class="sr-only" data-i18n="input.exampleLabel"
+                    >Example job posting</label
+                  >
+                  <select id="sample-select" class="select"></select>
+                  <button type="button" class="btn btn-small btn-accent" id="example-btn">
+                    <span aria-hidden="true">✦</span>
+                    <span data-i18n="input.example">Try an example</span>
+                  </button>
+                </div>
+              </div>
+              <div id="jobs"></div>
+              <div class="job-actions">
+                <button type="button" class="btn btn-small" id="add-job">
+                  <span aria-hidden="true">＋</span>
+                  <span data-i18n="input.addJob">Compare another posting</span>
+                </button>
+                <span class="hint" id="compare-hint" data-i18n="input.compareHint"
+                  >Compare mode: the same CV against up to 3 postings.</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary btn-large" id="analyze-btn">
+              <span data-i18n="input.analyze">Analyze match</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <p class="hint" data-i18n="input.sampleNote">
+              Example data belongs to a fictional person and companies.
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <section id="results-view" hidden aria-labelledby="results-title">
+        <div class="results-head">
+          <h2 id="results-title" tabindex="-1" data-i18n="results.title">Results</h2>
+          <div class="results-actions">
+            <button type="button" class="btn btn-small" id="back-btn">
+              <span aria-hidden="true">←</span>
+              <span data-i18n="results.backToEdit">Edit inputs</span>
+            </button>
+            <button type="button" class="btn btn-small" id="copy-btn" data-i18n="results.copy">
+              Copy report
+            </button>
+            <button
+              type="button"
+              class="btn btn-small btn-accent"
+              id="download-btn"
+              data-i18n="results.download"
+            >
+              Download report (PDF)
+            </button>
+          </div>
+        </div>
+        <p class="status" id="results-status" role="status"></p>
+        <div id="compare-root"></div>
+        <div
+          class="tabs"
+          role="tablist"
+          id="tablist"
+          aria-label="Result sections"
+          data-i18n-aria-label="tabs.label"
+        ></div>
+        <div id="tab-panels"></div>
+      </section>
+    </main>
+
+    <dialog id="history-dialog" aria-labelledby="history-title">
+      <div class="dialog-head">
+        <h2 id="history-title" data-i18n="history.title">History</h2>
+        <button
+          type="button"
+          class="btn btn-small btn-ghost"
+          id="history-close"
+          data-i18n="history.close"
+        >
+          Close
+        </button>
+      </div>
+      <div id="history-body"></div>
+    </dialog>
+
+    <div id="print-root" class="print-only" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <p>
+        <a href="https://github.com/ses5z/JobMatch" rel="noopener" data-i18n="footer.github"
+          >View on GitHub</a
+        >
+        · <span data-i18n="footer.built">Built by Yusuf Cem Yılmaz</span> ·
+        <span data-i18n="footer.licence">MIT licence</span>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
