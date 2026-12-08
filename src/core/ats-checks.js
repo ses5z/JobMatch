@@ -3,7 +3,17 @@ import { firstWord, hasMetric } from './bullets.js';
 import { REQUIRED_SECTIONS } from './sections.js';
 
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
-const PHONE_RE = /(\+?\d[\d\s().-]{7,}\d)/;
+const PHONE_RE = /\+?\d[\d\s().-]{7,}\d/g;
+const YEAR_RANGE_RE = /\b(?:19|20)\d{2}\s*[-–—/]\s*(?:(?:19|20)\d{2}|present|current|now)\b/gi;
+
+/** A phone number has 9-15 digits. Year ranges such as "2018 - 2023" are ignored. */
+export function hasPhone(text) {
+  const cleaned = text.replace(YEAR_RANGE_RE, ' ');
+  return (cleaned.match(PHONE_RE) ?? []).some((m) => {
+    const digits = m.replace(/\D/g, '').length;
+    return digits >= 9 && digits <= 15;
+  });
+}
 const LINKEDIN_RE = /linkedin\.com\/in\/[\w-]+|linkedin\.com\/[\w/-]+/i;
 
 const MONTHS =
@@ -13,7 +23,7 @@ const check = (id, status, params = {}, message = '') => ({ id, status, params, 
 
 export function checkContact(text) {
   const email = EMAIL_RE.test(text);
-  const phone = PHONE_RE.test(text);
+  const phone = hasPhone(text);
   const linkedin = LINKEDIN_RE.test(text);
   const params = { email, phone, linkedin };
   if (email && phone && linkedin)
@@ -34,7 +44,7 @@ export function checkLength(text) {
   const params = { words };
   if (words < 150) return check('length', 'fail', params, `Only ${words} words: far too short.`);
   if (words < 300)
-    return check('length', 'warn', params, `${words} words: a bit short, aim for 300-800.`);
+    return check('length', 'warn', params, `${words} words: a bit short, aim for 300-1000.`);
   if (words <= 1000) return check('length', 'pass', params, `${words} words: good length.`);
   if (words <= 1400)
     return check('length', 'warn', params, `${words} words: long, aim for 1-2 pages.`);
@@ -52,7 +62,14 @@ export function dateFormats(text) {
     .replace(monthYear, ' ')
     .replace(/\b(?:0?[1-9]|1[0-2])\/(?:19|20)\d{2}\b/g, ' ')
     .replace(/\b(?:19|20)\d{2}[-/.](?:0[1-9]|1[0-2])\b/g, ' ');
-  found['YYYY only'] = (stripped.match(/\b(?:19|20)\d{2}\b/g) ?? []).length;
+  found['YYYY only'] = stripped
+    .split(/\r?\n/)
+    .filter(
+      (l) =>
+        /\b(?:19|20)\d{2}\s*[-–—]\s*(?:(?:19|20)\d{2}|present|current)\b/i.test(l) ||
+        /\b(?:19|20)\d{2}\s*\)?\s*$/.test(l),
+    )
+    .reduce((n, l) => n + (l.match(/\b(?:19|20)\d{2}\b/g) ?? []).length, 0);
   return found;
 }
 
@@ -105,7 +122,7 @@ export function checkMetrics(bullets) {
 }
 
 export function checkPronouns(text) {
-  const matches = text.match(/\b(i|my|me|myself|we|our)\b/gi) ?? [];
+  const matches = text.match(/(?<![\p{L}\d'])(?:i|my|me|myself|we|our)(?![\p{L}\d'])/giu) ?? [];
   const count = matches.length;
   const params = { count };
   if (count <= 2) return check('pronouns', 'pass', params, 'Almost no first-person pronouns.');
@@ -162,7 +179,12 @@ export function checkSections(sections) {
   if (core.length)
     return check('sections', 'fail', params, `Missing key section(s): ${core.join(', ')}.`);
   if (missing.length)
-    return check('sections', 'warn', params, `Optional section(s) missing: ${missing.join(', ')}.`);
+    return check(
+      'sections',
+      'warn',
+      params,
+      `Recommended section(s) missing: ${missing.join(', ')}.`,
+    );
   return check('sections', 'pass', params, `All ${REQUIRED_SECTIONS.length} sections found.`);
 }
 
