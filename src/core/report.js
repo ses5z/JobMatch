@@ -45,7 +45,10 @@ export function parseJobMeta(jobText) {
     if (c && !company) company = c[1].trim();
   }
   if (!title && lines[0] && lines[0].split(/\s+/).length <= 8 && !/[.!?]$/.test(lines[0]))
-    title = lines[0].replace(/\s*[-–|@].*$/, '').trim();
+    title = lines[0]
+      .replace(/\s+(?:at|@)\s+.*$/i, '')
+      .replace(/\s*[-–|@].*$/, '')
+      .trim();
   if (!company) {
     const at = (lines[0] ?? '').match(/\s(?:at|@)\s+([A-Z][\w&. -]{1,30})$/);
     if (at) company = at[1].trim();
@@ -70,12 +73,12 @@ export function buildTailoredSummary(meta, matched, missing) {
     .slice(0, 2)
     .map((k) => k.term);
   const soft = matched.find((k) => k.category === 'soft');
+  // Only claim experience the CV actually shows.
   const focus =
     matched.find((k) => k.category === 'experience') ??
     matched.find(
       (k) => k.category === 'hard' && !strengths.includes(k.term) && k.term.split(' ').length > 1,
-    ) ??
-    missing.find((k) => k.category === 'experience');
+    );
   const s1 = `[Adjective] ${title} with __ years of experience in ${strengths.length ? listJoin(strengths) : '[core skill 1], [core skill 2]'}.`;
   const s2 = `Proven track record in ${focus ? focus.term.toLowerCase() : '[key responsibility]'}${soft ? `, with strong ${soft.term.toLowerCase()}` : ''}, for example [achievement] that led to __% [growth/savings] in [timeframe].`;
   const s3 = `Eager to bring ${topMissing.length ? listJoin(topMissing) + ' and ' : ''}[your strongest skill] to ${meta.company || 'your team'} to help [goal from the posting].`;
@@ -103,7 +106,7 @@ export function buildQuickWins(ctx) {
   const push = (id, priority, text, params = {}) =>
     structural.push({ type: 'check', id, priority, gain: null, params, text });
   if (byId.contact.status === 'fail')
-    push('contact', 6, 'Add a professional email and phone number at the top.');
+    push('contact', 99, 'Add a professional email and phone number at the top.');
   if (byId.sections.status === 'fail')
     push(
       'sections',
@@ -129,7 +132,7 @@ export function buildQuickWins(ctx) {
   if (byId.contact.status === 'warn')
     push('contactWarn', 1.2, 'Add your LinkedIn URL to the header.');
   if (byId.length.status !== 'pass')
-    push('length', 1.5, 'Adjust the CV length to about one or two pages (300-800 words).');
+    push('length', 1.5, 'Adjust the CV length to about one or two pages (300-1000 words).');
   const kwTop = wins.sort((a, b) => b.priority - a.priority).slice(0, 3);
   const stTop = structural.sort((a, b) => b.priority - a.priority);
   const picked = [...kwTop, ...stTop.slice(0, 2)];
@@ -164,6 +167,7 @@ export function analyze(cvText, jobText) {
   return {
     meta,
     overall: scores.overall,
+    noKeywords: keywords.length === 0,
     label: scoreLabel(scores.overall),
     scores,
     explain: explainScoring(scores),
@@ -182,26 +186,51 @@ export function analyze(cvText, jobText) {
 
 const ICON = { pass: '[PASS]', warn: '[WARN]', fail: '[FAIL]' };
 
-/** Plain-text report for copy / print. */
-export function formatReport(result, { title = 'JobMatch report' } = {}) {
+const DEFAULT_LABELS = {
+  job: 'Job',
+  overall: 'Overall match',
+  keywords: 'keywords',
+  matched: 'Matched keywords',
+  missing: 'Missing keywords',
+  ats: 'ATS checks',
+  quickWins: 'Top quick wins',
+  weak: 'Weak bullets',
+  summary: 'Tailored summary draft',
+  noKeywords: 'No recognizable keywords were found in the job posting, so no score can be given.',
+};
+
+/**
+ * Plain-text report for copy / print.
+ * Pass `labels` and the `checkText` / `quickText` / `categoryName` / `verdict` hooks to localize it.
+ */
+export function formatReport(
+  result,
+  { title = 'JobMatch report', labels = {}, checkText, quickText, categoryName, verdict } = {},
+) {
   const r = result;
+  const L = { ...DEFAULT_LABELS, ...labels };
   const lines = [];
   lines.push(title, '='.repeat(title.length));
-  if (r.meta.title) lines.push(`Job: ${r.meta.title}`);
-  lines.push(`Overall match: ${r.overall}/100 (${r.label})`);
+  if (r.meta.title) lines.push(`${L.job}: ${r.meta.title}`);
+  lines.push(`${L.overall}: ${r.overall}/100 (${verdict ? verdict(r.label) : r.label})`);
+  if (r.noKeywords) lines.push(L.noKeywords);
   for (const [cat, c] of Object.entries(r.scores.categories))
-    if (c.score !== null) lines.push(`  ${cat}: ${c.score}/100 (${c.hits}/${c.count} keywords)`);
-  lines.push('', 'Matched keywords: ' + (r.keywords.matched.map((k) => k.term).join(', ') || '-'));
-  lines.push('Missing keywords: ' + (r.keywords.missing.map((k) => k.term).join(', ') || '-'));
-  lines.push('', 'ATS checks:');
-  for (const c of r.checks) lines.push(`  ${ICON[c.status]} ${c.id}: ${c.message}`);
-  lines.push('', 'Top quick wins:');
-  r.quickWins.forEach((w, i) => lines.push(`  ${i + 1}. ${w.text}`));
+    if (c.score !== null)
+      lines.push(
+        `  ${categoryName ? categoryName(cat) : cat}: ${c.score}/100 (${c.hits}/${c.count} ${L.keywords})`,
+      );
+  lines.push('', `${L.matched}: ` + (r.keywords.matched.map((k) => k.term).join(', ') || '-'));
+  lines.push(`${L.missing}: ` + (r.keywords.missing.map((k) => k.term).join(', ') || '-'));
+  lines.push('', `${L.ats}:`);
+  for (const c of r.checks)
+    lines.push(`  ${ICON[c.status]} ${c.id}: ${checkText ? checkText(c) : c.message}`);
+  lines.push('', `${L.quickWins}:`);
+  r.quickWins.forEach((w, i) => lines.push(`  ${i + 1}. ${quickText ? quickText(w) : w.text}`));
   const weak = r.bullets.filter((b) => b.rating === 'weak').slice(0, 5);
   if (weak.length) {
-    lines.push('', 'Weak bullets:');
+    lines.push('', `${L.weak}:`);
     for (const b of weak) lines.push(`  - "${b.text}" -> ${b.suggestion?.template ?? ''}`);
   }
-  lines.push('', 'Tailored summary draft:', '  ' + r.suggestions.tailoredSummary);
+  lines.push('', `${L.summary}:`, '  ' + r.suggestions.tailoredSummary);
   return lines.join('\n');
 }
