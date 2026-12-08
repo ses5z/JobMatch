@@ -10,7 +10,7 @@ export default [
     rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
   },
   {
-    files: ['tests/**/*.js', 'scripts/**/*.js', '*.config.js'],
+    files: ['tests/**/*.js', 'scripts/**/*.{js,mjs}', '*.config.js'],
     languageOptions: { globals: { ...globals.node } },
   },
   prettier,
