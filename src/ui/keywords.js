@@ -45,7 +45,12 @@ function grouped(items, good) {
 /** Build the highlighted CV (matches green, weak bullets yellow) with a click-to-explain box. */
 export function highlightedCv(cv, result) {
   const explain = h('p', { class: 'explain', 'aria-live': 'polite' }, t('keywords.highlightHint'));
-  const view = h('div', { class: 'cv-view', tabindex: '0', 'aria-label': t('keywords.legend') });
+  const view = h('div', {
+    class: 'cv-view',
+    tabindex: '0',
+    role: 'region',
+    'aria-label': t('keywords.legend'),
+  });
   const spans = [...result.keywords.spans].sort((a, b) => a.start - b.start);
   const weak = result.bullets.filter((b) => b.rating === 'weak').sort((a, b) => a.start - b.start);
   const byId = new Map(result.keywords.matched.map((k) => [k.id, k]));

@@ -12,7 +12,8 @@
     "theme": "Açık/koyu temayı değiştir",
     "language": "Dili değiştir",
     "themeDark": "Koyu temaya geç",
-    "themeLight": "Açık temaya geç"
+    "themeLight": "Açık temaya geç",
+    "main": "Ana"
   },
   "input": {
     "cvTitle": "CV'n",
@@ -33,7 +34,8 @@
     "analyze": "Uyumu analiz et",
     "reading": "{name} okunuyor…",
     "loaded": "{name} yüklendi",
-    "sampleNote": "Örnek veriler kurgusal bir kişiye ve şirketlere aittir."
+    "sampleNote": "Örnek veriler kurgusal bir kişiye ve şirketlere aittir.",
+    "section": "Girişler"
   },
   "errors": {
     "emptyCv": "CV'n boş. CV metnini yapıştır veya bir PDF/DOCX dosyası yükle.",
@@ -53,7 +55,8 @@
     "copied": "Rapor panoya kopyalandı",
     "copyFailed": "Kopyalanamadı. Metni elle seç.",
     "download": "Raporu indir (PDF)",
-    "analyzing": "Analiz ediliyor…"
+    "analyzing": "Analiz ediliyor…",
+    "noKeywords": "Bu iş ilanında tanınan anahtar kelime bulunamadı, bu yüzden anlamlı bir skor verilemiyor. İlanın tamamını (görevler ve gereksinimler) yapıştır."
   },
   "tabs": {
     "overview": "Genel Bakış",
@@ -122,7 +125,9 @@
       "pronouns": "Zamirler",
       "verbs": "Tekrar eden fiiller",
       "readability": "Okunabilirlik (Flesch)"
-    }
+    },
+    "missingEmail": "e-posta",
+    "missingPhone": "telefon numarası"
   },
   "section": {
     "summary": "Özet",
@@ -180,7 +185,7 @@
     "pronouns": "Maddelerinden “I”, “my” ve “we” sözcüklerini çıkar.",
     "verbs": "Maddeleri başlatan fiilleri çeşitlendir.",
     "dates": "Tek bir tarih biçimi kullan (örn. “Jan 2024”).",
-    "length": "CV uzunluğunu yaklaşık bir iki sayfaya ayarla (300–800 kelime)."
+    "length": "CV uzunluğunu yaklaşık bir iki sayfaya ayarla (300–1000 kelime)."
   },
   "compare": {
     "title": "Yan yana karşılaştırma",
@@ -249,5 +254,17 @@
       "warn": "Flesch {score}: ideal aralığın dışında (30–90).",
       "fail": "Flesch {score}: çok yoğun veya yetersiz metin."
     }
+  },
+  "report": {
+    "job": "İlan",
+    "overall": "Genel uyum",
+    "keywords": "anahtar kelime",
+    "matched": "Eşleşen anahtar kelimeler",
+    "missing": "Eksik anahtar kelimeler",
+    "ats": "ATS kontrolleri",
+    "quickWins": "En iyi hızlı kazanımlar",
+    "weak": "Zayıf maddeler",
+    "summary": "Uyarlanmış özet taslağı",
+    "noKeywords": "İlanda tanınan anahtar kelime bulunamadı, bu yüzden skor verilemiyor."
   }
 }

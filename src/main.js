@@ -20,6 +20,7 @@ import { renderSuggestions } from './ui/suggestions.js';
 import { renderCompare } from './ui/compare.js';
 import { renderHistory } from './ui/history.js';
 import { renderPrint } from './ui/print.js';
+import { catName, checkMessage, checkName, quickWinText } from './ui/format.js';
 
 const MAX_JOBS = 3;
 const TABS = ['overview', 'keywords', 'ats', 'bullets', 'suggestions'];
@@ -44,7 +45,6 @@ function paintThemeButton() {
   const dark = currentTheme() === 'dark';
   $('#theme-icon').textContent = dark ? '☀' : '☾';
   $('#theme-btn').setAttribute('aria-label', t(dark ? 'nav.themeLight' : 'nav.themeDark'));
-  $('#theme-btn').setAttribute('aria-pressed', String(dark));
 }
 
 function toggleTheme() {
@@ -165,13 +165,19 @@ function setStatus(msg, isError = false) {
   el.classList.toggle('is-error', isError);
 }
 
+let loadSeq = 0;
+
 async function loadFile(file) {
   if (!file) return;
+  const seq = ++loadSeq;
   setStatus(t('input.reading', { name: file.name }));
   try {
-    setCv(await readCvFile(file));
+    const text = await readCvFile(file);
+    if (seq !== loadSeq) return; // a newer file was chosen meanwhile
+    setCv(text);
     setStatus(t('input.loaded', { name: file.name }));
   } catch (e) {
+    if (seq !== loadSeq) return;
     const code = e instanceof ParseError ? e.code : 'parse';
     setStatus(t(`errors.${code}`), true);
   }
@@ -360,7 +366,29 @@ function bindTabs() {
   });
   $('#copy-btn').addEventListener('click', async () => {
     const text = state.entries
-      .map((e, i) => formatReport(e.result, { title: `JobMatch – ${e.title || i + 1}` }))
+      .map((e, i) =>
+        formatReport(e.result, {
+          title: `JobMatch – ${e.title || i + 1}`,
+          labels: Object.fromEntries(
+            [
+              'job',
+              'overall',
+              'keywords',
+              'matched',
+              'missing',
+              'ats',
+              'quickWins',
+              'weak',
+              'summary',
+              'noKeywords',
+            ].map((k) => [k, t(`report.${k}`)]),
+          ),
+          checkText: (c) => `${checkName(c.id)}: ${checkMessage(c)}`,
+          quickText: quickWinText,
+          categoryName: catName,
+          verdict: (l) => t(`score.${l}`),
+        }),
+      )
       .join('\n\n');
     try {
       await navigator.clipboard.writeText(text);
@@ -390,6 +418,7 @@ function refreshHistory() {
       deleteHistory(e.id);
       refreshHistory();
       toast(t('history.deleted'));
+      ($('#history-body button') ?? $('#history-title')).focus();
     },
     onClear: () => {
       clearHistory();

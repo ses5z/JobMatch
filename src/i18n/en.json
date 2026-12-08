@@ -12,7 +12,8 @@
     "theme": "Toggle light/dark theme",
     "language": "Switch language",
     "themeDark": "Switch to dark theme",
-    "themeLight": "Switch to light theme"
+    "themeLight": "Switch to light theme",
+    "main": "Main"
   },
   "input": {
     "cvTitle": "Your CV",
@@ -33,7 +34,8 @@
     "analyze": "Analyze match",
     "reading": "Reading {name}…",
     "loaded": "Loaded {name}",
-    "sampleNote": "Example data belongs to a fictional person and companies."
+    "sampleNote": "Example data belongs to a fictional person and companies.",
+    "section": "Inputs"
   },
   "errors": {
     "emptyCv": "Your CV is empty. Paste your CV text or upload a PDF/DOCX file.",
@@ -53,7 +55,8 @@
     "copied": "Report copied to clipboard",
     "copyFailed": "Could not copy. Select the text manually.",
     "download": "Download report (PDF)",
-    "analyzing": "Analyzing…"
+    "analyzing": "Analyzing…",
+    "noKeywords": "No recognizable keywords were found in this job posting, so no meaningful score can be given. Paste the full job description (responsibilities and requirements)."
   },
   "tabs": {
     "overview": "Overview",
@@ -122,7 +125,9 @@
       "pronouns": "Pronouns",
       "verbs": "Repeated verbs",
       "readability": "Readability (Flesch)"
-    }
+    },
+    "missingEmail": "e-mail",
+    "missingPhone": "phone number"
   },
   "section": {
     "summary": "Summary",
@@ -180,7 +185,7 @@
     "pronouns": "Remove “I”, “my” and “we” from your bullet points.",
     "verbs": "Vary the verbs that start your bullets.",
     "dates": "Use one consistent date format (e.g. “Jan 2024”).",
-    "length": "Adjust the CV length to about one or two pages (300–800 words)."
+    "length": "Adjust the CV length to about one or two pages (300–1000 words)."
   },
   "compare": {
     "title": "Side-by-side comparison",
@@ -207,5 +212,17 @@
     "github": "View on GitHub",
     "built": "Built by Yusuf Cem Yılmaz",
     "licence": "MIT licence"
+  },
+  "report": {
+    "job": "Job",
+    "overall": "Overall match",
+    "keywords": "keywords",
+    "matched": "Matched keywords",
+    "missing": "Missing keywords",
+    "ats": "ATS checks",
+    "quickWins": "Top quick wins",
+    "weak": "Weak bullets",
+    "summary": "Tailored summary draft",
+    "noKeywords": "No recognizable keywords were found in the job posting, so no score can be given."
   }
 }

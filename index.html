@@ -58,7 +58,7 @@
         </svg>
         <span class="brand-name">JobMatch</span>
       </div>
-      <nav class="topbar-actions" aria-label="Main">
+      <nav class="topbar-actions" aria-label="Main" data-i18n-aria-label="nav.main">
         <button type="button" class="btn btn-ghost" id="history-btn">
           <span aria-hidden="true">⟲</span> <span data-i18n="nav.history">History</span>
         </button>
@@ -103,7 +103,7 @@
         </p>
       </section>
 
-      <section id="input-view" aria-label="Inputs">
+      <section id="input-view" aria-label="Inputs" data-i18n-aria-label="input.section">
         <form id="input-form" novalidate>
           <div class="panels">
             <div class="panel card" id="cv-panel">
@@ -223,7 +223,7 @@
 
     <dialog id="history-dialog" aria-labelledby="history-title">
       <div class="dialog-head">
-        <h2 id="history-title" data-i18n="history.title">History</h2>
+        <h2 id="history-title" tabindex="-1" data-i18n="history.title">History</h2>
         <button
           type="button"
           class="btn btn-small btn-ghost"

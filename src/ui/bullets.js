@@ -20,7 +20,7 @@ export function renderBullets(result) {
           h('code', {}, x.suggestion.template),
           h(
             'div',
-            { class: 'verbs', 'aria-label': t('bullets.altVerbs') },
+            { class: 'verbs', role: 'group', 'aria-label': t('bullets.altVerbs') },
             ...x.suggestion.verbs.map((v) => h('span', {}, v)),
           ),
           !x.metric ? h('span', { class: 'bar-note' }, t('bullets.numberTip')) : null,

@@ -14,7 +14,7 @@ export function checkMessage(c) {
   const p = { ...c.params };
   if (Array.isArray(p.missing)) p.missing = joinSections(p.missing);
   if (c.id === 'contact' && c.status === 'fail') {
-    p.missing = [!c.params.email && 'e-mail', !c.params.phone && 'phone']
+    p.missing = [!c.params.email && t('ats.missingEmail'), !c.params.phone && t('ats.missingPhone')]
       .filter(Boolean)
       .join(' + ');
   }

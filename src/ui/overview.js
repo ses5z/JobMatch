@@ -57,6 +57,14 @@ export function renderOverview(result) {
   return h(
     'div',
     { class: 'tabpanel' },
+    r.noKeywords
+      ? h(
+          'p',
+          { class: 'check check-warn', role: 'alert' },
+          h('span', { class: 'icon', 'aria-hidden': 'true' }, '⚠'),
+          h('span', {}, t('results.noKeywords')),
+        )
+      : null,
     h(
       'div',
       { class: 'grid-2' },
