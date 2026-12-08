@@ -212,3 +212,61 @@ test('works with browser storage disabled', async ({ browser }) => {
   expect(errs).toEqual([]);
   await ctx.close();
 });
+
+test('the most recently chosen file wins when uploads overlap', async ({ page }) => {
+  await page.locator('#cv-file').setInputFiles(fixture('sample-cv.pdf'));
+  await page.locator('#cv-file').setInputFiles({
+    name: 'other.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Totally different CV text'),
+  });
+  await expect(page.locator('#cv-status')).toContainText('Loaded other.txt');
+  await page.waitForTimeout(800);
+  await expect(page.locator('#cv-text')).toHaveValue('Totally different CV text');
+  await page.locator('#cv-file').setInputFiles(fixture('sample-cv.docx'));
+  await page
+    .locator('#cv-file')
+    .setInputFiles({ name: 'x.png', mimeType: 'image/png', buffer: Buffer.from('x') });
+  await page.waitForTimeout(800);
+  await expect(page.locator('#cv-status')).toContainText('not supported');
+});
+
+test('keyboard focus stays inside the history dialog after deleting', async ({ page }) => {
+  await analyzeExample(page);
+  await page.getByRole('button', { name: /History/ }).click();
+  await page
+    .locator('.hist-item')
+    .first()
+    .getByRole('button', { name: /Delete/ })
+    .click();
+  expect(await page.evaluate(() => !!document.activeElement.closest('dialog'))).toBe(true);
+});
+
+test('Turkish UI: copied report and contact message are translated', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.locator('#lang-btn').click();
+  await page.getByRole('button', { name: 'Örnek dene' }).click();
+  await page
+    .locator('#cv-text')
+    .fill('Ayşe Demir\nYazılım mühendisi\nExperience\n- Built 3 apps for 200 users');
+  await page.getByRole('button', { name: /Uyumu analiz et/ }).click();
+  await page.getByRole('tab', { name: 'ATS Kontrolü' }).click();
+  await expect(page.locator('.check-fail').first()).toContainText('e-posta');
+  await expect(page.locator('.check-fail').first()).not.toContainText('e-mail');
+  await page.getByRole('button', { name: 'Raporu kopyala' }).click();
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain('Genel uyum:');
+  expect(text).not.toContain('Overall match');
+  expect(await page.locator('nav').first().getAttribute('aria-label')).toBe('Ana');
+});
+
+test('shows a notice when a posting has no recognizable keywords', async ({ page }) => {
+  await page.locator('#cv-text').fill('Jane Doe\njane@example.com\nEngineer');
+  await page
+    .locator('#job-text-0')
+    .fill('We are a friendly family. Bring your energy and enthusiasm.');
+  await page.getByRole('button', { name: /Analyze match/ }).click();
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'No recognizable keywords' }),
+  ).toBeVisible();
+});

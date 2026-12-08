@@ -20,3 +20,19 @@ test('mobile layout is usable without horizontal scroll', async ({ page }) => {
   }
   expect(errors).toEqual([]);
 });
+
+test('mobile: header on one row and all tabs visible', async ({ page }) => {
+  await page.goto('./');
+  const ys = await page
+    .locator('.topbar-actions button')
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(ys).size).toBe(1);
+  await expect(page.locator('#theme-btn')).toBeVisible();
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  await page.getByRole('button', { name: /Analyze match/ }).click();
+  const boxes = await page
+    .getByRole('tab')
+    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
+  expect(boxes).toHaveLength(5);
+  for (const b of boxes) expect(b.right).toBeLessThanOrEqual(376);
+});
