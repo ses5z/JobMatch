@@ -39,7 +39,7 @@ describe('tokenize', () => {
     expect(tokenize('Çalışma deneyimi İstanbul şğü')).toEqual([
       'çalışma',
       'deneyimi',
-      'i̇stanbul',
+      'istanbul',
       'şğü',
     ]);
   });

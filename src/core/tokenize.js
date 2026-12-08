@@ -64,7 +64,7 @@ export function tokenizeOffsets(text) {
   const re = /c\+\+|c#|f#|\.net\b|[\p{L}\p{N}]+(?:\.js\b)?/giu;
   let m;
   while ((m = re.exec(src)) !== null) {
-    let raw = m[0].toLowerCase();
+    let raw = m[0].replace(/İ/g, 'i').toLowerCase();
     if (raw === 'c++') raw = 'cplusplus';
     else if (raw === 'c#') raw = 'csharp';
     else if (raw === 'f#') raw = 'fsharp';
@@ -190,11 +190,11 @@ export function countWords(text) {
 export function countSyllables(word) {
   const w = String(word)
     .toLowerCase()
-    .replace(/[^a-z]/g, '');
+    .replace(/[^\p{L}]/gu, '');
   if (!w) return 0;
   if (w.length <= 3) return 1;
   const cleaned = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
-  const groups = cleaned.match(/[aeiouy]{1,2}/g);
+  const groups = cleaned.match(/[aeiouyıöüâîû]{1,2}/g);
   return Math.max(1, groups ? groups.length : 1);
 }
 
@@ -206,7 +206,7 @@ export function fleschReadingEase(text) {
       .split(/[.!?\n]+/)
       .filter((s) => /\w/.test(s)).length,
   );
-  const words = String(text ?? '').match(/[A-Za-z']+/g) ?? [];
+  const words = String(text ?? '').match(/[\p{L}']+/gu) ?? [];
   if (words.length === 0) return null;
   const syll = words.reduce((a, w) => a + countSyllables(w), 0);
   const score = 206.835 - 1.015 * (words.length / sentences) - 84.6 * (syll / words.length);
