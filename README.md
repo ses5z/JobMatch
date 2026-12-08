@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/ses5z/JobMatch/actions/workflows/ci.yml/badge.svg)](https://github.com/ses5z/JobMatch/actions/workflows/ci.yml)
 [![Deploy](https://github.com/ses5z/JobMatch/actions/workflows/deploy.yml/badge.svg)](https://github.com/ses5z/JobMatch/actions/workflows/deploy.yml)
-[![Tests](https://img.shields.io/badge/tests-143%20passing-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/tests-171%20passing-brightgreen)](#testing)
 [![Coverage](https://img.shields.io/badge/core%20coverage-99%25-brightgreen)](#testing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Live demo](https://img.shields.io/badge/live-demo-b83a05)](https://ses5z.github.io/JobMatch/)
@@ -13,9 +13,10 @@
 
 ![JobMatch demo](docs/demo.gif)
 
-| Light                                           | Dark                                          |
-| ----------------------------------------------- | --------------------------------------------- |
-| ![Results, light theme](docs/results-light.png) | ![Results, dark theme](docs/results-dark.png) |
+| Light                                              | Dark                                             |
+| -------------------------------------------------- | ------------------------------------------------ |
+| ![Input view, light theme](docs/desktop-light.png) | ![Input view, dark theme](docs/desktop-dark.png) |
+| ![Results, light theme](docs/results-light.png)    | ![Results, dark theme](docs/results-dark.png)    |
 
 | ATS check                            | Compare mode                      | Mobile                                  |
 | ------------------------------------ | --------------------------------- | --------------------------------------- |
@@ -36,7 +37,7 @@ Most job applications are filtered by an Applicant Tracking System before a huma
 - **Suggestions**: missing keywords by importance with where to add them, a fill-in-the-blanks tailored summary and the top 5 quick wins with estimated point gains.
 - **Highlighted CV**: matched keywords in green, weak bullets in yellow, click for an explanation.
 - **Compare mode**: one CV against up to 3 postings, side by side.
-- **History**: the last 10 analyses in `localStorage` (silently disabled if storage is unavailable).
+- **History**: the last 10 analyses in `localStorage` (the app works without storage and the History panel just says it is unavailable).
 - **Export**: copy the report or save it as PDF via the print dialog.
 - **English and Turkish interface**, light/dark theme (follows the system, manual toggle), keyboard accessible, ARIA labelled, respects `prefers-reduced-motion`, fully usable on mobile.
 
@@ -99,7 +100,7 @@ Quick-win estimates re-run this formula with one more keyword matched.
 
 ### Bullet scoring
 
-A bullet scores up to 100: strong action verb (35) + number or result (35) + good length of 8-30 words (20) + no first-person pronoun (10). 70+ is strong, 45-69 okay and below 45 weak.
+A bullet scores up to 100: strong action verb (35) + number or result (35) + length (20 for 8-30 words, 10 for 6-7 or 31-40 words) + no first-person pronoun (10). Years ("in 2022") and product names ("S3", "B2B") do not count as numbers. 70+ is strong, 45-69 okay and below 45 weak.
 
 ## Tech stack
 
@@ -126,8 +127,8 @@ node scripts/lighthouse.mjs   # Lighthouse on the preview build
 npm run lint
 ```
 
-- 125 unit tests, line coverage of `src/core` is above 99%.
-- 18 end-to-end tests: example flow, PDF / DOCX / TXT upload, tabs and keyboard, theme, language, history, compare mode, copy / print, disabled storage, mobile layout, no console errors.
+- 148 unit tests, line coverage of `src/core` is above 99%.
+- 23 end-to-end tests: example flow, PDF / DOCX / TXT upload, tabs and keyboard, theme, language, history, compare mode, copy / print, disabled storage, mobile layout, no console errors.
 - Lighthouse (preview build): Performance 96 (mobile) / 100 (desktop), Accessibility 100, Best Practices 100, SEO 100.
 
 ## Project structure
@@ -142,10 +143,12 @@ src/
   ui/                  render functions and components
   i18n/                en.json, tr.json
   data/samples.js      fictional example CV and postings
+  storage.js           localStorage helpers (history, preferences) that fail silently
   styles/              CSS with design tokens
 tests/
   unit/  e2e/  fixtures/   (fixtures are fictional)
 scripts/               fixtures, screenshots, Lighthouse
+public/                favicon and og-image
 docs/                  screenshots and demo GIF
 ```
 
