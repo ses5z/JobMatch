@@ -1,0 +1,211 @@
+{
+  "app": {
+    "name": "JobMatch",
+    "tagline": "See your CV the way an ATS sees it.",
+    "intro": "Paste your CV and a job posting. Get a match score, missing keywords, ATS checks and fixes for weak bullet points. All in your browser.",
+    "privacy": "100% private — your CV never leaves your browser.",
+    "englishOnly": "Analysis works for English CVs and job postings. The interface is available in English and Turkish.",
+    "skip": "Skip to main content"
+  },
+  "nav": {
+    "history": "History",
+    "theme": "Toggle light/dark theme",
+    "language": "Switch language",
+    "themeDark": "Switch to dark theme",
+    "themeLight": "Switch to light theme"
+  },
+  "input": {
+    "cvTitle": "Your CV",
+    "jobTitle": "Job Posting",
+    "cvPlaceholder": "Paste your CV text here, or drop a PDF / DOCX / TXT file onto this box…",
+    "jobPlaceholder": "Paste the job posting here…",
+    "jobN": "Job posting {n}",
+    "upload": "Upload PDF, DOCX or TXT",
+    "dropHint": "Drop your file here",
+    "chars": "{n} characters",
+    "words": "{n} words",
+    "example": "Try an example",
+    "exampleLabel": "Example job posting",
+    "clear": "Clear",
+    "addJob": "Compare another posting",
+    "removeJob": "Remove posting {n}",
+    "compareHint": "Compare mode: the same CV against up to 3 postings.",
+    "analyze": "Analyze match",
+    "reading": "Reading {name}…",
+    "loaded": "Loaded {name}",
+    "sampleNote": "Example data belongs to a fictional person and companies."
+  },
+  "errors": {
+    "emptyCv": "Your CV is empty. Paste your CV text or upload a PDF/DOCX file.",
+    "emptyJob": "The job posting is empty. Paste the job description you are applying to.",
+    "emptyJobN": "Job posting {n} is empty. Fill it in or remove it.",
+    "unsupported": "This file type is not supported. Please use PDF, DOCX or TXT.",
+    "tooBig": "This file is too large (max 10 MB).",
+    "noText": "No text could be read from this file. Is it a scanned image? Try pasting the text instead.",
+    "parse": "Could not read this file. Try pasting the text instead.",
+    "generic": "Something went wrong. Please try again."
+  },
+  "results": {
+    "title": "Results",
+    "backToEdit": "Edit inputs",
+    "printTitle": "JobMatch report",
+    "copy": "Copy report",
+    "copied": "Report copied to clipboard",
+    "copyFailed": "Could not copy. Select the text manually.",
+    "download": "Download report (PDF)",
+    "analyzing": "Analyzing…"
+  },
+  "tabs": {
+    "overview": "Overview",
+    "keywords": "Keywords",
+    "ats": "ATS Check",
+    "bullets": "Bullet Points",
+    "suggestions": "Suggestions",
+    "label": "Result sections"
+  },
+  "score": {
+    "overall": "Overall match",
+    "outOf": "out of 100",
+    "excellent": "Excellent match",
+    "good": "Good match",
+    "fair": "Fair match",
+    "low": "Low match",
+    "sub": "Sub-scores",
+    "notInPosting": "Not in this posting",
+    "keywordsFound": "{hits} of {count} keywords"
+  },
+  "category": {
+    "hard": "Hard skills",
+    "tools": "Tools",
+    "soft": "Soft skills",
+    "experience": "Experience keywords"
+  },
+  "how": {
+    "title": "How is this calculated?",
+    "p1": "JobMatch pulls keywords from the job posting: skills from a built-in dictionary of 340+ terms (with synonyms like JS = JavaScript) plus frequently repeated phrases. Words are stemmed, so \"managed\", \"managing\" and \"management\" match each other.",
+    "p2": "Each keyword gets a weight: ×2 if it appears in a Requirements / Must have section, ×1 in general text, ×0.5 in a Nice to have / Preferred section. Repeats add up to +100%. Phrases found by frequency only count 60%.",
+    "p3": "Each sub-score is the share of keyword weight your CV covers in that category. The overall score is the weighted average of the sub-scores that appear in the posting:",
+    "formula": "overall = Σ(weight × sub-score) / Σ(weights of categories present)",
+    "weights": "Category weights: Hard skills {hard}% · Tools {tools}% · Soft skills {soft}% · Experience keywords {experience}%."
+  },
+  "keywords": {
+    "matched": "Matched keywords",
+    "missing": "Missing keywords",
+    "none": "None",
+    "required": "Required",
+    "preferred": "Nice to have",
+    "general": "Mentioned",
+    "foundIn": "In your CV: {n}×",
+    "inPosting": "In posting: {n}×",
+    "legend": "Highlighted CV",
+    "legendMatch": "Matched keyword",
+    "legendWeak": "Weak bullet point",
+    "highlightHint": "Click a highlight to see why.",
+    "detailMatch": "“{term}” — {category}. Found in your CV {n} time(s). Importance in posting: {section}.",
+    "detailWeak": "Score {score}/100. {issues}"
+  },
+  "ats": {
+    "title": "ATS compatibility checks",
+    "summary": "{pass} passed · {warn} warnings · {fail} failed",
+    "pass": "Passed",
+    "warn": "Warning",
+    "fail": "Failed",
+    "sectionsTitle": "CV sections",
+    "sectionFound": "Found",
+    "sectionMissing": "Missing",
+    "checkNames": {
+      "contact": "Contact details",
+      "sections": "Key sections",
+      "length": "Length",
+      "dates": "Date formats",
+      "metrics": "Measurable results",
+      "pronouns": "Pronouns",
+      "verbs": "Repeated verbs",
+      "readability": "Readability (Flesch)"
+    }
+  },
+  "section": {
+    "summary": "Summary",
+    "experience": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects"
+  },
+  "bullets": {
+    "title": "Bullet point analysis",
+    "summary": "{n} bullet points · {strong} strong · {ok} okay · {weak} weak",
+    "none": "No bullet points were found. Start each achievement with “- ” on its own line.",
+    "bullet": "Bullet",
+    "score": "Score",
+    "rating": "Rating",
+    "issues": "Issues",
+    "fix": "Suggested fix",
+    "strong": "Strong",
+    "ok": "Okay",
+    "weak": "Weak",
+    "altVerbs": "Stronger verbs",
+    "numberTip": "Add a number: “… by __%”, “… for __ users”, “… saving __ hours/week”.",
+    "caption": "Every bullet point in your CV with a score and a suggested fix"
+  },
+  "issue": {
+    "weak-start": "Starts with a weak phrase",
+    "no-verb": "Does not start with a strong action verb",
+    "no-metric": "No number or result",
+    "too-short": "Too short",
+    "too-long": "Too long",
+    "pronoun": "Uses I / my / me"
+  },
+  "suggestions": {
+    "quickWins": "Top 5 quick wins",
+    "quickWinsHint": "The changes that should lift your match the most.",
+    "missingTitle": "Missing keywords, by importance",
+    "whereTo": "Add to",
+    "gain": "+{n} pts",
+    "summaryTitle": "Tailored summary draft",
+    "summaryHint": "Fill in the [brackets] and __ blanks with your real experience. Only claim what is true.",
+    "copySummary": "Copy summary",
+    "copiedSummary": "Summary copied",
+    "hintTech": "List “{term}” in your Skills section and prove it in an Experience bullet (only if true).",
+    "hintSoft": "Show “{term}” through a concrete bullet or in your Summary.",
+    "hintExp": "Weave “{term}” into an Experience bullet or your Summary.",
+    "noMissing": "Nothing important is missing. Nice work!"
+  },
+  "quick": {
+    "keyword": "Add “{term}” ({where}). Estimated +{gain} points.",
+    "contact": "Add a professional email and phone number at the top.",
+    "contactWarn": "Add your LinkedIn URL to the header.",
+    "sections": "Add the missing section(s): {missing}.",
+    "bullets": "Rewrite {n} weak bullet point(s) with a strong verb and a number.",
+    "metrics": "Quantify more bullets: add %, $, volumes or time saved.",
+    "pronouns": "Remove “I”, “my” and “we” from your bullet points.",
+    "verbs": "Vary the verbs that start your bullets.",
+    "dates": "Use one consistent date format (e.g. “Jan 2024”).",
+    "length": "Adjust the CV length to about one or two pages (300–800 words)."
+  },
+  "compare": {
+    "title": "Side-by-side comparison",
+    "posting": "Posting {n}",
+    "select": "Show details",
+    "selected": "Showing details",
+    "best": "Best match",
+    "missing": "Top missing: {list}",
+    "tableCaption": "Match score of your CV against each job posting"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No saved analyses yet. Your last 10 analyses are stored in this browser only.",
+    "open": "Open",
+    "delete": "Delete",
+    "clear": "Clear all",
+    "close": "Close",
+    "storageOff": "Browser storage is unavailable, so history is disabled.",
+    "entry": "{title} — {score}/100",
+    "postings": "{n} posting(s)",
+    "deleted": "Entry deleted"
+  },
+  "footer": {
+    "github": "View on GitHub",
+    "built": "Built by Yusuf Cem Yılmaz",
+    "licence": "MIT licence"
+  }
+}

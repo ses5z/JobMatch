@@ -1,0 +1,253 @@
+{
+  "app": {
+    "name": "JobMatch",
+    "tagline": "CV'ni bir ATS'nin gördüğü gibi gör.",
+    "intro": "CV'ni ve iş ilanını yapıştır. Uyum skoru, eksik anahtar kelimeler, ATS kontrolleri ve zayıf maddeler için düzeltmeler al. Hepsi tarayıcında.",
+    "privacy": "%100 gizli — CV'n tarayıcından asla çıkmaz.",
+    "englishOnly": "Analiz İngilizce CV ve iş ilanları için çalışır. Arayüz İngilizce ve Türkçe olarak kullanılabilir.",
+    "skip": "Ana içeriğe geç"
+  },
+  "nav": {
+    "history": "Geçmiş",
+    "theme": "Açık/koyu temayı değiştir",
+    "language": "Dili değiştir",
+    "themeDark": "Koyu temaya geç",
+    "themeLight": "Açık temaya geç"
+  },
+  "input": {
+    "cvTitle": "CV'n",
+    "jobTitle": "İş İlanı",
+    "cvPlaceholder": "CV metnini buraya yapıştır ya da bir PDF / DOCX / TXT dosyasını bu kutuya sürükle…",
+    "jobPlaceholder": "İş ilanını buraya yapıştır…",
+    "jobN": "İş ilanı {n}",
+    "upload": "PDF, DOCX veya TXT yükle",
+    "dropHint": "Dosyayı buraya bırak",
+    "chars": "{n} karakter",
+    "words": "{n} kelime",
+    "example": "Örnek dene",
+    "exampleLabel": "Örnek iş ilanı",
+    "clear": "Temizle",
+    "addJob": "Başka bir ilanla karşılaştır",
+    "removeJob": "{n}. ilanı kaldır",
+    "compareHint": "Karşılaştırma modu: aynı CV, en fazla 3 ilanla.",
+    "analyze": "Uyumu analiz et",
+    "reading": "{name} okunuyor…",
+    "loaded": "{name} yüklendi",
+    "sampleNote": "Örnek veriler kurgusal bir kişiye ve şirketlere aittir."
+  },
+  "errors": {
+    "emptyCv": "CV'n boş. CV metnini yapıştır veya bir PDF/DOCX dosyası yükle.",
+    "emptyJob": "İş ilanı boş. Başvurduğun ilanın metnini yapıştır.",
+    "emptyJobN": "{n}. iş ilanı boş. Doldur veya kaldır.",
+    "unsupported": "Bu dosya türü desteklenmiyor. PDF, DOCX veya TXT kullan.",
+    "tooBig": "Dosya çok büyük (en fazla 10 MB).",
+    "noText": "Dosyadan metin okunamadı. Taranmış bir görsel olabilir mi? Metni yapıştırmayı dene.",
+    "parse": "Dosya okunamadı. Metni yapıştırmayı dene.",
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar dene."
+  },
+  "results": {
+    "title": "Sonuçlar",
+    "backToEdit": "Girişleri düzenle",
+    "printTitle": "JobMatch raporu",
+    "copy": "Raporu kopyala",
+    "copied": "Rapor panoya kopyalandı",
+    "copyFailed": "Kopyalanamadı. Metni elle seç.",
+    "download": "Raporu indir (PDF)",
+    "analyzing": "Analiz ediliyor…"
+  },
+  "tabs": {
+    "overview": "Genel Bakış",
+    "keywords": "Anahtar Kelimeler",
+    "ats": "ATS Kontrolü",
+    "bullets": "Maddeler",
+    "suggestions": "Öneriler",
+    "label": "Sonuç bölümleri"
+  },
+  "score": {
+    "overall": "Genel uyum",
+    "outOf": "100 üzerinden",
+    "excellent": "Mükemmel uyum",
+    "good": "İyi uyum",
+    "fair": "Orta uyum",
+    "low": "Düşük uyum",
+    "sub": "Alt skorlar",
+    "notInPosting": "Bu ilanda yok",
+    "keywordsFound": "{count} anahtar kelimeden {hits}"
+  },
+  "category": {
+    "hard": "Teknik beceriler",
+    "tools": "Araçlar",
+    "soft": "Sosyal beceriler",
+    "experience": "Deneyim anahtar kelimeleri"
+  },
+  "how": {
+    "title": "Bu nasıl hesaplanıyor?",
+    "p1": "JobMatch, iş ilanından anahtar kelimeleri çıkarır: 340'tan fazla terimden oluşan gömülü bir beceri sözlüğü (JS = JavaScript gibi eş anlamlılarla) ve sık tekrarlanan ifadeler. Kelimeler köklerine indirgenir; \"managed\", \"managing\" ve \"management\" birbiriyle eşleşir.",
+    "p2": "Her anahtar kelimenin bir ağırlığı vardır: Requirements / Must have bölümünde ×2, genel metinde ×1, Nice to have / Preferred bölümünde ×0,5. Tekrarlar en fazla +%100 ekler. Yalnızca sıklıkla bulunan ifadeler %60 sayılır.",
+    "p3": "Her alt skor, CV'nin o kategorideki anahtar kelime ağırlığının ne kadarını karşıladığını gösterir. Genel skor, ilanda bulunan alt skorların ağırlıklı ortalamasıdır:",
+    "formula": "genel = Σ(ağırlık × alt skor) / Σ(mevcut kategorilerin ağırlıkları)",
+    "weights": "Kategori ağırlıkları: Teknik beceriler %{hard} · Araçlar %{tools} · Sosyal beceriler %{soft} · Deneyim anahtar kelimeleri %{experience}."
+  },
+  "keywords": {
+    "matched": "Eşleşen anahtar kelimeler",
+    "missing": "Eksik anahtar kelimeler",
+    "none": "Yok",
+    "required": "Zorunlu",
+    "preferred": "Olsa iyi olur",
+    "general": "Geçiyor",
+    "foundIn": "CV'nde: {n}×",
+    "inPosting": "İlanda: {n}×",
+    "legend": "Vurgulanmış CV",
+    "legendMatch": "Eşleşen anahtar kelime",
+    "legendWeak": "Zayıf madde",
+    "highlightHint": "Nedenini görmek için bir vurguya tıkla.",
+    "detailMatch": "“{term}” — {category}. CV'nde {n} kez bulundu. İlandaki önemi: {section}.",
+    "detailWeak": "Skor {score}/100. {issues}"
+  },
+  "ats": {
+    "title": "ATS uyumluluk kontrolleri",
+    "summary": "{pass} geçti · {warn} uyarı · {fail} kaldı",
+    "pass": "Geçti",
+    "warn": "Uyarı",
+    "fail": "Kaldı",
+    "sectionsTitle": "CV bölümleri",
+    "sectionFound": "Var",
+    "sectionMissing": "Eksik",
+    "checkNames": {
+      "contact": "İletişim bilgileri",
+      "sections": "Ana bölümler",
+      "length": "Uzunluk",
+      "dates": "Tarih biçimleri",
+      "metrics": "Ölçülebilir sonuçlar",
+      "pronouns": "Zamirler",
+      "verbs": "Tekrar eden fiiller",
+      "readability": "Okunabilirlik (Flesch)"
+    }
+  },
+  "section": {
+    "summary": "Özet",
+    "experience": "Deneyim",
+    "education": "Eğitim",
+    "skills": "Beceriler",
+    "projects": "Projeler"
+  },
+  "bullets": {
+    "title": "Madde analizi",
+    "summary": "{n} madde · {strong} güçlü · {ok} orta · {weak} zayıf",
+    "none": "Madde bulunamadı. Her başarıyı kendi satırında “- ” ile başlat.",
+    "bullet": "Madde",
+    "score": "Puan",
+    "rating": "Değerlendirme",
+    "issues": "Sorunlar",
+    "fix": "Önerilen düzeltme",
+    "strong": "Güçlü",
+    "ok": "Orta",
+    "weak": "Zayıf",
+    "altVerbs": "Daha güçlü fiiller",
+    "numberTip": "Bir sayı ekle: “… %__ artırdı”, “… __ kullanıcı için”, “… haftada __ saat kazandırdı”.",
+    "caption": "CV'ndeki her madde, puanı ve önerilen düzeltmesiyle"
+  },
+  "issue": {
+    "weak-start": "Zayıf bir ifadeyle başlıyor",
+    "no-verb": "Güçlü bir eylem fiiliyle başlamıyor",
+    "no-metric": "Sayı veya sonuç yok",
+    "too-short": "Çok kısa",
+    "too-long": "Çok uzun",
+    "pronoun": "I / my / me kullanıyor"
+  },
+  "suggestions": {
+    "quickWins": "En iyi 5 hızlı kazanım",
+    "quickWinsHint": "Uyumunu en çok artırması beklenen değişiklikler.",
+    "missingTitle": "Eksik anahtar kelimeler, önem sırasıyla",
+    "whereTo": "Eklenecek yer",
+    "gain": "+{n} puan",
+    "summaryTitle": "Uyarlanmış özet taslağı",
+    "summaryHint": "[Köşeli parantez] ve __ boşluklarını gerçek deneyimlerinle doldur. Yalnızca doğru olanı yaz.",
+    "copySummary": "Özeti kopyala",
+    "copiedSummary": "Özet kopyalandı",
+    "hintTech": "“{term}” becerisini Skills bölümüne ekle ve bir Experience maddesiyle kanıtla (yalnızca doğruysa).",
+    "hintSoft": "“{term}” becerisini somut bir madde veya Summary ile göster.",
+    "hintExp": "“{term}” ifadesini bir Experience maddesine veya Summary'ye yedir.",
+    "noMissing": "Önemli bir eksik yok. Harika!"
+  },
+  "quick": {
+    "keyword": "“{term}” ekle ({where}). Tahmini +{gain} puan.",
+    "contact": "En üste profesyonel bir e-posta ve telefon numarası ekle.",
+    "contactWarn": "Üst bilgiye LinkedIn adresini ekle.",
+    "sections": "Eksik bölümleri ekle: {missing}.",
+    "bullets": "{n} zayıf maddeyi güçlü bir fiil ve bir sayıyla yeniden yaz.",
+    "metrics": "Daha fazla maddeyi sayılarla destekle: %, $, hacim veya kazanılan zaman.",
+    "pronouns": "Maddelerinden “I”, “my” ve “we” sözcüklerini çıkar.",
+    "verbs": "Maddeleri başlatan fiilleri çeşitlendir.",
+    "dates": "Tek bir tarih biçimi kullan (örn. “Jan 2024”).",
+    "length": "CV uzunluğunu yaklaşık bir iki sayfaya ayarla (300–800 kelime)."
+  },
+  "compare": {
+    "title": "Yan yana karşılaştırma",
+    "posting": "İlan {n}",
+    "select": "Ayrıntıları göster",
+    "selected": "Ayrıntılar gösteriliyor",
+    "best": "En iyi uyum",
+    "missing": "En önemli eksikler: {list}",
+    "tableCaption": "CV'nin her iş ilanıyla uyum skoru"
+  },
+  "history": {
+    "title": "Geçmiş",
+    "empty": "Henüz kayıtlı analiz yok. Son 10 analizin yalnızca bu tarayıcıda saklanır.",
+    "open": "Aç",
+    "delete": "Sil",
+    "clear": "Tümünü sil",
+    "close": "Kapat",
+    "storageOff": "Tarayıcı depolaması kullanılamıyor, bu yüzden geçmiş kapalı.",
+    "entry": "{title} — {score}/100",
+    "postings": "{n} ilan",
+    "deleted": "Kayıt silindi"
+  },
+  "footer": {
+    "github": "GitHub'da görüntüle",
+    "built": "Yusuf Cem Yılmaz tarafından yapıldı",
+    "licence": "MIT lisansı"
+  },
+  "check": {
+    "contact": {
+      "pass": "E-posta, telefon ve LinkedIn bulundu.",
+      "warn": "E-posta ve telefon bulundu ama LinkedIn adresi yok.",
+      "fail": "Eksik: {missing}. ATS ve işe alımcılar buna ihtiyaç duyar."
+    },
+    "sections": {
+      "pass": "5 bölümün hepsi bulundu.",
+      "warn": "Eksik isteğe bağlı bölüm(ler): {missing}.",
+      "fail": "Eksik ana bölüm(ler): {missing}."
+    },
+    "length": {
+      "pass": "{words} kelime: iyi uzunluk.",
+      "warn": "{words} kelime: uzunluk ideal aralığın dışında (300–1000).",
+      "fail": "{words} kelime: çok kısa veya çok uzun."
+    },
+    "dates": {
+      "pass": "Tarih biçimleri tutarlı.",
+      "warn": "Tarihlerde sorun var: tutarsız biçim veya hiç tarih yok. Tek biçim seç.",
+      "fail": "Tarih bulunamadı."
+    },
+    "metrics": {
+      "pass": "Maddelerin %{pct}'inde sayı var ({withNumbers}/{total}).",
+      "warn": "Maddelerin yalnızca %{pct}'inde sayı var. %40+ hedefle.",
+      "fail": "Maddelerin yalnızca %{pct}'inde sayı var. Etkini sayılarla göster."
+    },
+    "pronouns": {
+      "pass": "Birinci tekil zamir neredeyse yok.",
+      "warn": "{count} zamir (I, my, we…). Maddelerden çıkar.",
+      "fail": "{count} zamir (I, my, we…). CV zamir kullanmadan yazılmalı."
+    },
+    "verbs": {
+      "pass": "Madde başlangıçları çeşitli.",
+      "warn": "Tekrar eden başlangıçlar: {label}. Fiilleri çeşitlendir.",
+      "fail": "Çok tekrar eden başlangıçlar: {label}. Fiilleri çeşitlendir."
+    },
+    "readability": {
+      "pass": "Flesch {score}: okunabilir.",
+      "warn": "Flesch {score}: ideal aralığın dışında (30–90).",
+      "fail": "Flesch {score}: çok yoğun veya yetersiz metin."
+    }
+  }
+}
