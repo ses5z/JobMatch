@@ -54,6 +54,29 @@ export const SECTION_ALIASES = {
   ],
 };
 
+/** Other common CV headings: recognised only as section boundaries. */
+const OTHER_HEADINGS = [
+  'certifications',
+  'certificates',
+  'licenses',
+  'licences',
+  'languages',
+  'awards',
+  'honors',
+  'honours',
+  'interests',
+  'hobbies',
+  'publications',
+  'references',
+  'courses',
+  'volunteering',
+  'volunteer experience',
+  'achievements',
+  'activities',
+  'additional information',
+  'training',
+];
+
 export const REQUIRED_SECTIONS = ['summary', 'experience', 'education', 'skills', 'projects'];
 
 function normalizeHeading(line) {
@@ -78,6 +101,13 @@ export function headingOf(line) {
   return null;
 }
 
+/** True for common headings that are not one of the five tracked sections. */
+export function isOtherHeading(line) {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.split(/\s+/).length > 5 || /[.!?]$/.test(trimmed)) return false;
+  return OTHER_HEADINGS.includes(normalizeHeading(trimmed));
+}
+
 /**
  * Detect sections in a CV.
  * @returns {{found: string[], missing: string[], ranges: Record<string,{start:number,end:number}>, lines: string[]}}
@@ -88,15 +118,18 @@ export function detectSections(cvText) {
   lines.forEach((line, i) => {
     const key = headingOf(line);
     if (key && !headings.some((h) => h.key === key)) headings.push({ key, line: i });
+    else if (!key && isOtherHeading(line)) headings.push({ key: 'other', line: i });
   });
   const ranges = {};
+  const owner = new Array(lines.length).fill(null);
   headings.forEach((h, idx) => {
     const end = idx + 1 < headings.length ? headings[idx + 1].line : lines.length;
-    ranges[h.key] = { start: h.line + 1, end };
+    if (h.key !== 'other') ranges[h.key] = { start: h.line + 1, end };
+    for (let i = h.line + 1; i < end; i++) owner[i] = h.key;
   });
-  const found = headings.map((h) => h.key);
+  const found = headings.filter((h) => h.key !== 'other').map((h) => h.key);
   const missing = REQUIRED_SECTIONS.filter((s) => !found.includes(s));
-  return { found, missing, ranges, lines };
+  return { found, missing, ranges, owner, lines };
 }
 
 /** Text of a section, or '' if absent. */

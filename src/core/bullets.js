@@ -1,9 +1,11 @@
 import { VERB_SET, WEAK_STARTS, suggestVerbs } from './verbs.js';
 import { countWords } from './tokenize.js';
 
-const BULLET_RE = /^\s*(?:[•●▪■◦·*\-–—>]|\d+[.)])\s+/;
+const BULLET_RE = /^\s*(?:[•●▪■◦·*\-–—>]|\d+[.)]|\p{Extended_Pictographic}\uFE0F?)\s+/u;
 const NUMBER_RE =
-  /(\d[\d,.]*\s*(%|k\b|m\b|x\b|\+)?|\$\s?\d|€\s?\d|£\s?\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|dozen|hundred|thousand|million)\b)/i;
+  /((?<![\p{L}\d])\d[\d,.]*\s*(%|k\b|m\b|x\b|\+)?|[$€£]\s?\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|dozen|dozens|hundred|hundreds|thousand|thousands|million|millions)\b)/iu;
+const YEAR_CONTEXT_RE =
+  /\b(?:in|since|during|from|until|by|to|of|through)\s+(?:19|20)\d{2}\b|[-–—]\s*(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\s*[-–—]/gi;
 const PRONOUN_RE = /\b(i|my|me|myself)\b/i;
 
 const DATE_RANGE_RE =
@@ -32,7 +34,9 @@ export function isBulletLine(line) {
  * inside experience/projects sections.
  */
 export function extractBullets(cvText, sections) {
-  const lines = String(cvText ?? '').split(/\r?\n/);
+  const src = String(cvText ?? '');
+  const lines = src.split(/\r?\n/);
+  const owner = sections?.owner;
   const inRange = new Set();
   for (const key of ['experience', 'projects']) {
     const r = sections?.ranges?.[key];
@@ -43,7 +47,8 @@ export function extractBullets(cvText, sections) {
   lines.forEach((line, i) => {
     const text = stripMarker(line);
     const words = countWords(text);
-    const marked = isBulletLine(line) && words >= 3;
+    const otherSection = owner?.[i] && owner[i] !== 'experience' && owner[i] !== 'projects';
+    const marked = isBulletLine(line) && words >= 3 && !otherSection;
     const prose =
       inRange.has(i) &&
       !isBulletLine(line) &&
@@ -55,7 +60,7 @@ export function extractBullets(cvText, sections) {
       const start = offset + line.indexOf(text);
       out.push({ text, line: i, start, end: start + text.length });
     }
-    offset += line.length + 1;
+    offset += line.length + (src.startsWith('\r\n', offset + line.length) ? 2 : 1);
   });
   return out;
 }
@@ -70,16 +75,22 @@ export function firstWord(text) {
   return m ? m[0] : '';
 }
 
+const IRREGULAR_PAST = new Set(
+  'ran made took gave got did drew grew held kept met sent spent taught won began chose found sold bought built led wrote'.split(
+    ' ',
+  ),
+);
+
 /** Is this word a strong action verb (past tense from the dictionary, or present-tense form)? */
 export function isStrongVerb(word) {
   const w = word.toLowerCase();
-  if (VERB_SET.has(w)) return true;
+  if (VERB_SET.has(w) || IRREGULAR_PAST.has(w)) return true;
   // present tense: "manage" -> "managed", "lead" -> "led"
   return VERB_SET.has(w + 'd') || VERB_SET.has(w + 'ed') || VERB_SET.has(w.replace(/y$/, 'ied'));
 }
 
 export function hasMetric(text) {
-  return NUMBER_RE.test(text);
+  return NUMBER_RE.test(text.replace(YEAR_CONTEXT_RE, ' '));
 }
 
 /**
@@ -110,12 +121,6 @@ export function scoreBullet(text) {
   return { score, rating, issues, words, weakPhrase: weak, strongVerb, metric };
 }
 
-const IRREGULAR_PAST = new Set(
-  'ran made took gave got did drew grew held kept met sent spent taught won began chose found sold bought'.split(
-    ' ',
-  ),
-);
-
 const WEAK_REPLACEMENTS = {
   'worked with': 'Collaborated with',
   'worked on': 'Delivered',
@@ -129,6 +134,14 @@ const WEAK_REPLACEMENTS = {
   'involved in': 'Contributed to',
   'contributed to': 'Delivered',
 };
+
+/** "managing" -> "Managed" when the past form is a known strong verb. */
+function gerundToPast(word) {
+  const base = word.toLowerCase().replace(/ing$/, '');
+  const cands = [base + 'ed', base + 'd', base.slice(0, -1) + 'ed', base + 'ied'];
+  const hit = cands.find((c) => VERB_SET.has(c));
+  return hit ? hit.charAt(0).toUpperCase() + hit.slice(1) : null;
+}
 
 function lowerFirst(rest) {
   const [w1 = '', w2 = ''] = rest.split(/\s+/);
@@ -144,6 +157,14 @@ export function suggestRewrite(text, analysis = scoreBullet(text)) {
   if (analysis.weakPhrase) {
     rest = text.slice(analysis.weakPhrase.length).trim();
     verb = WEAK_REPLACEMENTS[analysis.weakPhrase] ?? verb;
+    const g = rest.match(/^([A-Za-z]+ing)\b\s*/);
+    if (g && !WEAK_REPLACEMENTS[analysis.weakPhrase]) {
+      const past = gerundToPast(g[1]);
+      if (past) {
+        verb = past;
+        rest = rest.slice(g[0].length);
+      } else verb = 'Led work on';
+    }
   } else if (analysis.strongVerb) {
     verb = firstWord(text);
     rest = text.slice(verb.length).trim();

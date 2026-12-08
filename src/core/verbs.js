@@ -32,6 +32,7 @@ export const VERBS = {
     'Clinched',
   ],
   growth: [
+    'Sold',
     'Grew',
     'Increased',
     'Boosted',
@@ -157,6 +158,9 @@ export const VERBS = {
     'Converted',
   ],
   operations: [
+    'Provided',
+    'Ran',
+    'Made',
     'Executed',
     'Administered',
     'Processed',
