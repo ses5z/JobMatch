@@ -126,7 +126,8 @@ export function buildQuickWins(ctx) {
   if (byId.verbs.status !== 'pass') push('verbs', 1.8, 'Vary the verbs that start your bullets.');
   if (byId.dates.status !== 'pass')
     push('dates', 1.5, 'Use one consistent date format (e.g. "Jan 2024").');
-  if (byId.contact.status === 'warn') push('contact', 1.2, 'Add your LinkedIn URL to the header.');
+  if (byId.contact.status === 'warn')
+    push('contactWarn', 1.2, 'Add your LinkedIn URL to the header.');
   if (byId.length.status !== 'pass')
     push('length', 1.5, 'Adjust the CV length to about one or two pages (300-800 words).');
   const kwTop = wins.sort((a, b) => b.priority - a.priority).slice(0, 3);
