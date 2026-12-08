@@ -95,7 +95,7 @@ export function classifyLines(jobText) {
       out.push({ text: line, section: current, heading: true });
       continue;
     }
-    for (const clause of line.split(/;/)) {
+    for (const clause of line.split(/;|(?<=[.!?])\s+/)) {
       if (!clause.trim()) continue;
       let section = current;
       if (PREFERRED_RE.test(clause)) section = 'preferred';
@@ -213,6 +213,36 @@ export function extractKeywords(jobText, { maxExtra = 12 } = {}) {
   );
 }
 
+const NEGATORS = new Set([
+  'never',
+  'no',
+  'without',
+  'not',
+  'cannot',
+  'lack',
+  'lacks',
+  'lacking',
+  'zero',
+]);
+const NEGATION_BREAK_RE = /[.;:!?\n,]|\b(but|however|except|although|though)\b/i;
+
+/** True when a negator ("never used X", "no experience with X", "without X") precedes the hit in the same clause. */
+function isNegated(text, tokens, hit) {
+  let i = tokens.findIndex((t) => t.start >= hit.start);
+  if (i < 0) i = tokens.length;
+  for (let k = i - 1; k >= 0 && k >= i - 5; k--) {
+    const t = tokens[k];
+    if (NEGATION_BREAK_RE.test(text.slice(t.end, hit.start))) return false;
+    const raw = t.raw.toLowerCase();
+    const next = tokens[k + 1];
+    if (NEGATORS.has(raw) || /n't$/.test(raw)) {
+      if (raw === 'not' && next && /^(only|just|merely)$/i.test(next.raw)) return false;
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Match job keywords against a CV.
  * @returns {{matched: Array, missing: Array, spans: Array<{start,end,id}>}}
@@ -226,7 +256,8 @@ export function matchKeywords(cvText, keywords) {
       maxLen = Math.max(maxLen, key.split(' ').length);
     }
   }
-  const hits = scanPhrases(stemTokens(cvText), index, maxLen);
+  const stemmed = stemTokens(cvText);
+  const hits = scanPhrases(stemmed, index, maxLen).filter((h) => !isNegated(cvText, stemmed, h));
   const counts = new Map();
   for (const h of hits) counts.set(h.value.id, (counts.get(h.value.id) ?? 0) + 1);
   const matched = [];

@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/ses5z/JobMatch/actions/workflows/ci.yml/badge.svg)](https://github.com/ses5z/JobMatch/actions/workflows/ci.yml)
 [![Deploy](https://github.com/ses5z/JobMatch/actions/workflows/deploy.yml/badge.svg)](https://github.com/ses5z/JobMatch/actions/workflows/deploy.yml)
-[![Tests](https://img.shields.io/badge/tests-171%20passing-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/tests-174%20passing-brightgreen)](#testing)
 [![Coverage](https://img.shields.io/badge/core%20coverage-99%25-brightgreen)](#testing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Live demo](https://img.shields.io/badge/live-demo-b83a05)](https://ses5z.github.io/JobMatch/)
@@ -67,7 +67,7 @@ All analysis lives in `src/core` as pure functions with no DOM access.
 
 ### Keyword weighting
 
-1. The posting is split into lines and each line is classified as **required** (under "Requirements", "Must have"...), **preferred** ("Nice to have", "Bonus", "a plus"...) or **general**. Cues inside a line apply per clause.
+1. The posting is split into lines and each line is classified as **required** (under "Requirements", "Must have"...), **preferred** ("Nice to have", "Bonus", "a plus"...) or **general**. Cues inside a line apply only to their own sentence or clause. In the CV, skills preceded by a negator ("never used X", "no experience with X", "without X") are not counted as matches.
 2. Text is tokenized, lower-cased and stemmed with a small suffix stripper, so "managed", "managing" and "management" share one stem. Special tokens (`C++`, `C#`, `Node.js`, `CI/CD`, `A/B`) survive tokenization.
 3. A greedy longest-match scan finds dictionary skills, including aliases and abbreviations. Frequent non-dictionary phrases (1-3 words, after dropping stop words) are added as extra keywords.
 4. Each keyword weight is `section multiplier x repetition factor x source factor`:
@@ -127,7 +127,7 @@ node scripts/lighthouse.mjs   # Lighthouse on the preview build
 npm run lint
 ```
 
-- 148 unit tests, line coverage of `src/core` is above 99%.
+- 151 unit tests, line coverage of `src/core` is above 99%.
 - 23 end-to-end tests: example flow, PDF / DOCX / TXT upload, tabs and keyboard, theme, language, history, compare mode, copy / print, disabled storage, mobile layout, no console errors.
 - Lighthouse (preview build): Performance 96 (mobile) / 100 (desktop), Accessibility 100, Best Practices 100, SEO 100.
 

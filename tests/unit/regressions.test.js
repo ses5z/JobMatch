@@ -190,3 +190,34 @@ describe('reporting', () => {
     expect(txt).not.toContain('Overall match');
   });
 });
+
+describe('negation and sentence-level preferred cues', () => {
+  it('does not count negated skills as matches', async () => {
+    const { extractKeywords, matchKeywords } = await import('../../src/core/keywords.js');
+    const kws = extractKeywords('Requirements: Python, Excel, SQL.');
+    const cv =
+      'I have never used Excel. No experience with SQL. Worked without Python. Built dashboards.';
+    const { matched } = matchKeywords(cv, kws);
+    expect(matched.map((k) => k.term)).not.toEqual(expect.arrayContaining(['Excel']));
+    expect(matched.length).toBe(0);
+  });
+  it('still counts positive mentions, including "not only X but"', async () => {
+    const { extractKeywords, matchKeywords } = await import('../../src/core/keywords.js');
+    const kws = extractKeywords('Requirements: Python, Excel.');
+    const { matched } = matchKeywords(
+      'Not only Python but Excel daily. Never again without tests, I used Python.',
+      kws,
+    );
+    expect(matched.map((k) => k.term).sort()).toEqual(['Excel', 'Python']);
+  });
+  it('applies "is a plus" only to its own sentence', async () => {
+    const { extractKeywords } = await import('../../src/core/keywords.js');
+    const kws = extractKeywords(
+      'Requirements:\nStrong Python skills. Docker is a plus. Experience with SQL.',
+    );
+    const by = Object.fromEntries(kws.map((k) => [k.term, k.section]));
+    expect(by.Docker).toBe('preferred');
+    expect(by.Python).toBe('required');
+    expect(by.SQL).toBe('required');
+  });
+});
