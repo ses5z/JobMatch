@@ -1,0 +1,18 @@
+Jordan Ellis
+Junior Data Analyst
+jordan.ellis@example.com | +1 555 010 2299 | linkedin.com/in/jordan-ellis-demo
+
+SUMMARY
+Curious analyst who enjoys cleaning data and building clear dashboards.
+
+EXPERIENCE
+Data Intern, Harbor Retail Co    Jun 2024 - Present
+- Built Tableau dashboards that cut weekly reporting time by 40%
+- Wrote SQL queries to clean sales data for 12 stores
+- Presented insights to 3 stakeholders every month
+
+EDUCATION
+B.S. in Statistics, Riverside University    Sep 2020 - May 2024
+
+SKILLS
+SQL, Excel, Python, Tableau, Communication, Problem solving
